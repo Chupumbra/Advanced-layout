@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+
+    <style>
+        .parent {
+            display: grid;
+            grid-gap: 0.2rem;
+            grid-template-columns: repeat(4, 100px);
+            margin: 7rem auto;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+
+        .parent div {
+            background-image: url("https://avatars.mds.yandex.net/i?id=5fb6b8acee60906ca7ef3fefb05a7d6f63867215-16448618-images-thumbs&n=13");
+            width: 100px;
+            height: 100px;
+            background-size: 400px 400px;
+            background-repeat: no-repeat;
+
+            /* для каждого последнего крайнего*/
+            &:last-child {
+                border-bottom-right-radius: 1rem;
+            }
+
+            /* для каждого 4-го в 4-ом столбце */
+            &:nth-child(4n):nth-last-child(-n+4) {
+                border-bottom-right-radius: 1rem;
+            }
+
+            /* для первых 4-х */
+            &:nth-child(-n+4):last-child {
+                border-top-right-radius: 1rem;
+            }
+
+            &:nth-child(4) {
+                border-top-right-radius: 1rem;
+            }
+        }
+
+        /* позиции пазла */
+        .parent div:nth-child(1)  { background-position:   0    0; }
+        .parent div:nth-child(2)  { background-position: -100px  0; }
+        .parent div:nth-child(3)  { background-position: -200px  0; }
+        .parent div:nth-child(4)  { background-position: -300px  0; }
+
+        .parent div:nth-child(5)  { background-position:   0   -100px; }
+        .parent div:nth-child(6)  { background-position: -100px -100px; }
+        .parent div:nth-child(7)  { background-position: -200px -100px; }
+        .parent div:nth-child(8)  { background-position: -300px -100px; }
+
+        .parent div:nth-child(9)  { background-position:   0   -200px; }
+        .parent div:nth-child(10) { background-position: -100px -200px; }
+        .parent div:nth-child(11) { background-position: -200px -200px; }
+        .parent div:nth-child(12) { background-position: -300px -200px; }
+
+        .parent div:nth-child(13) { background-position:   0   -300px; }
+        .parent div:nth-child(14) { background-position: -100px -300px; }
+        .parent div:nth-child(15) { background-position: -200px -300px; }
+        .parent div:nth-child(16) { background-position: -300px -300px; }
+
+    </style>
+
+</head>
+<body>
+    <div class="parent">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+</body>
+</html>
